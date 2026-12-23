@@ -1,38 +1,37 @@
 # SMP Tracker
 
-A daily performance tracker for the Self-Made Protocol (SMP) fitness program.
-Logs sleep, water intake, and step count. Predicts goal achievement using a
-trained Random Forest classifier and generates a coaching message.
+A Python project for tracking daily step performance and estimating
+tomorrow's step count as part of the Self-Made Protocol (SMP).
 
 ## What It Does
 
-- Accepts daily check-in data (sleep hours, water glasses, steps)
-- Predicts whether the 10,000-step goal will be hit
-- Returns a confidence score and a direct coaching message
-- Exports a weekly summary report as JSON
+- Predicts tomorrow's steps using the average of the two latest records.
+- Calculates whether daily step performance is increasing or decreasing.
+- Handles insufficient data.
+- Returns a simple daily performance trend.
 
-## Setup
+## Features
 
-```bash
-pip install -r requirements.txt
-```
+### 1. Tomorrow's Step Prediction
+
+The `predict_tomorrow_steps(steps)` function:
+- Requires at least two recorded step counts.
+- Calculates the average of the latest two values.
+- Rounds the prediction to the nearest whole number.
+
+### 2. Daily Trend Analysis
+
+The `calculate_daily_trend(steps)` function:
+- Identifies increasing step counts.
+- Identifies decreasing step counts.
+- Detects unchanged performance.
 
 ## Usage
 
 ```python
-from tracker import analyze_day
+from tracker import predict_tomorrow_steps, calculate_daily_trend
 
-result = analyze_day(sleep_hr=7.5, water_glasses=9, bench_kg=88)
-print(result["coaching"])
-```
+steps = [8000, 10000]
 
-## Sample Output
-
-```
-Prediction: HIT GOAL (88% confidence)
-Coach: Strong inputs, strong output. Baseline is locked in. Keep this pattern consistent.
-```
-
-## Stack
-
-Python, scikit-learn, pandas, FastAPI
+print(predict_tomorrow_steps(steps))
+print(calculate_daily_trend(steps))
